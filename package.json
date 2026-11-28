@@ -1,0 +1,11 @@
+{
+  "name": "venam-mesh",
+  "version": "0.20.0",
+  "private": true,
+  "type": "module",
+  "description": "Local mesh alignment and measurement for reverse engineering",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tools/run-tests.mjs"
+  }
+}

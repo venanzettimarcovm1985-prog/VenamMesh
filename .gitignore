@@ -1,0 +1,26 @@
+# Local geometry, exports and personal workspaces
+*.stl
+*.STL
+*.obj
+*.ply
+*.3mf
+*.bin
+.venam-connection.json
+workspace.json*
+connection.json
+Projects/
+# Build output and tools
+build/
+dist/
+node_modules/
+__pycache__/
+*.pyc
+*.exe
+*.dll
+*.zip
+*.log
+*.tmp
+.env
+.env.*
+Thumbs.db
+.DS_Store

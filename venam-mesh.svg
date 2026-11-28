@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+ <title id="title">Venam Mesh</title><desc id="desc">Marchio Venam Mesh con emblema geometrico a maglia triangolare e scritta azzurra.</desc>
+ <defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8efff"/><stop offset=".55" stop-color="#7cc8ff"/><stop offset="1" stop-color="#2486ca"/></linearGradient></defs>
+ <g fill="none" stroke="url(#metal)" stroke-width="3" stroke-linejoin="round">
+  <path d="M155 27 294 106 294 269 155 350 16 269 16 106Z"/>
+  <path d="M155 27 155 188 294 106 16 106 155 350 155 188 16 269 294 269 155 27M16 106 294 269M294 106 16 269M16 269 155 350 294 106" opacity=".65"/>
+  <path d="M65 122 109 251 155 160 201 251 246 122" stroke-width="11"/>
+ </g>
+ <g fill="url(#metal)" font-family="Segoe UI,Arial,sans-serif"><text x="350" y="153" font-size="84" font-weight="900" letter-spacing="20">VENAM</text><text x="342" y="281" font-size="118" font-weight="900" letter-spacing="12">MESH</text></g>
+ <path d="M349 318H1098" stroke="#4aa6e6" stroke-width="2"/>
+</svg>
