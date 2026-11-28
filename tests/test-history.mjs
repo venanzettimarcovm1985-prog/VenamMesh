@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {History} from '../history.mjs';
+const s=(n,selected=[])=>({n,selected:Uint32Array.from(selected),view:{x:n},readouts:{fit:''}});
+const h=new History();h.reset(s(0));assert(!h.canUndo&&!h.canRedo);
+h.commit(s(1,[2,3]),'Punti');h.commit(s(2,[2,3,4]),'Piano');assert(h.canUndo&&!h.canRedo);
+assert.equal(h.undo().state.n,1);assert(h.canRedo);assert.equal(h.redo().state.n,2);
+h.undo();h.commit(s(3,[7]),'Nuovo ramo');assert(!h.canRedo);assert.equal(h.undo().state.n,1);
+assert.deepEqual([...h.entries[h.cursor].state.selected],[2,3]);
+h.redo();assert.equal(h.commit(s(3,[7]),'No-op'),false);
+h.commit(s(4),'Angolo','angle');h.commit(s(5),'Angolo','angle');assert.equal(h.undo().state.n,3);
+const bounded=new History({maxEntries:3,maxBytes:999999});bounded.reset(s(0));for(let n=1;n<=8;n++)bounded.commit(s(n),'Passo');assert.equal(bounded.entries.length,3);assert.equal(bounded.undo().state.n,7);assert.equal(bounded.undo().state.n,6);assert.equal(bounded.undo(),null);
+const memory=new History({maxBytes:4000});memory.reset(s(0));memory.commit(s(1,Array(1500).fill(1)),'Grande');assert.equal(memory.entries.length,1);assert(!memory.canUndo);
+h.reset(s(0));assert.equal(h.entries.length,1);assert(!h.canRedo);console.log('OK: undo/redo, branch, selezioni, no-op, raggruppamento angolo, limiti memoria/numero, reset nuovo file.');

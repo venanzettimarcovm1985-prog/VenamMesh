@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import * as Q from '../measure.mjs';
+import * as M from '../math.mjs';
+import {connectedParts,removePart} from '../parts.mjs';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+' != '+b);
+near(Q.measurePoints('distance',[[0,0,0],[3,4,0]]).length,5);
+const f=Q.measurePoints('face',[[0,0,0],[3,0,0],[0,4,0]]);near(f.area,6);near(f.perimeter,12);
+const p=a=>[3+5*Math.cos(a),4,7+5*Math.sin(a)];const circle=Q.measurePoints('circle',[p(0),p(Math.PI/2),p(Math.PI)]);near(circle.radius,5);near(circle.diameter,10);
+const arc=Q.measurePoints('arc',[p(0),p(Math.PI/4),p(Math.PI/2)]);near(arc.angleDegrees,90);near(arc.length,5*Math.PI/2);
+const major=Q.measurePoints('arc',[p(0),p(Math.PI),p(3*Math.PI/2)]);near(major.angleDegrees,270);near(major.chord,Math.sqrt(50));
+assert.throws(()=>Q.measurePoints('arc',[[0,0,0],[1,0,0],[2,0,0]]));
+const data=new Float32Array([0,0,0,1,0,0,0,1,0,1,0,0,1,1,0,0,1,0,10,0,0,11,0,0,10,1,0]);
+const parts=connectedParts(data);assert.equal(parts.parts.length,2);assert.deepEqual(parts.parts.map(p=>p.triangles),[2,1]);assert.equal(removePart(data,parts.labels,1).length,18);assert.equal(removePart(data,parts.labels,1,true).length,9);
+near(Q.measureSurface(data.subarray(0,18)).area,1);
+const refs=[{type:'plane',role:'ground',axis:2,normal:[0,0,1],sign:1,center:[0,0,0]},{type:'plane',axis:0,normal:[1,0,0],sign:1,center:[5,0,0],offset:12}];const origin=M.supportOrigin(refs);near(M.transform([5,4,0],M.alignment(refs,origin))[0],12);
+console.log('OK: misure 2D/3D, arco minore/maggiore, area triangoli, parti e cancellazione, quota faccia.');
