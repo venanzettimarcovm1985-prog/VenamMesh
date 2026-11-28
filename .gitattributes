@@ -1,8 +1,4 @@
-* text=auto
-*.mjs text eol=lf
-*.cjs text eol=lf
-*.js text eol=lf
-*.py text eol=lf
-*.md text eol=lf
-*.cmd text eol=crlf
+# Preserve the exact source bytes imported through GitHub's web uploader.
+# This avoids false local changes when existing source uses CRLF.
+* -text
 *.png binary
